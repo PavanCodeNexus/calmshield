@@ -1,137 +1,225 @@
 import Link from "next/link";
 import {
+  Activity,
   AlertOctagon,
-  ArrowRight,
+  ArrowUpRight,
   CheckSquare,
   Lock,
   PhoneCall,
   Search,
   ShieldCheck,
 } from "lucide-react";
+import CelestialOrbHero from "@/components/ui/quantum-grid-hero";
+import { ALL_STAGES } from "@/lib/rules";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#EFF6FF]">
-      {/* Sticky Top Navbar */}
-      <nav className="sticky top-0 z-20 border-b border-blue-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      {/* Top Dashboard Navbar */}
+      <nav className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E40AF] text-white">
-              <ShieldCheck className="h-6 w-6" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
+              <ShieldCheck className="h-5 w-5" />
             </div>
-            <div>
-              <span className="text-lg font-extrabold tracking-tight text-[#1E3A8A]">
-                CalmShield
-              </span>
-              <span className="hidden text-xs font-medium text-slate-500 sm:block">
-                Anti-Scam &amp; Digital Arrest Helper
-              </span>
-            </div>
+            <span className="text-lg font-bold tracking-tight text-white">
+              CalmShield
+            </span>
           </Link>
 
-          <Link
-            href="/panic"
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl bg-[#DC2626] px-3.5 py-2 text-sm font-bold text-white transition duration-150 hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
-          >
-            <PhoneCall className="h-4 w-4" />
-            Panic Mode
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/analyze"
+              className="hidden rounded-lg px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white sm:inline-block"
+            >
+              Analyzer
+            </Link>
+            <Link
+              href="/check"
+              className="hidden rounded-lg px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white sm:inline-block"
+            >
+              Reality Check
+            </Link>
+            <Link
+              href="/panic"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3.5 py-2 text-sm font-bold text-white transition hover:bg-red-700"
+            >
+              <PhoneCall className="h-4 w-4" />
+              Panic Mode
+            </Link>
+          </div>
         </div>
       </nav>
 
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
-        {/* Hero */}
-        <section className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1E40AF]">
-            <ShieldCheck className="h-4 w-4" />
-            Free • No Login • Zero Data Stored
-          </div>
-
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Take a deep breath.{" "}
-            <span className="text-[#1E40AF]">
-              &ldquo;Digital arrest&rdquo; does not exist in Indian law.
-            </span>
-          </h1>
-
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-slate-700">
-            Real Police, CBI, Customs, or Courts never arrest anyone on a video call and never ask you to transfer money to clear your name.
-          </p>
-        </section>
-
-        {/* 3 Giant Action Cards */}
-        <section className="space-y-4" aria-label="Main actions">
+      {/* Interactive Celestial Orb Hero */}
+      <CelestialOrbHero>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/panic"
-            className="group flex min-h-[108px] cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-[#DC2626] bg-[#DC2626] p-5 text-white transition duration-150 hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-base font-bold text-white transition hover:bg-red-700"
           >
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15">
-                <AlertOctagon className="h-7 w-7" />
-              </div>
-              <div>
-                <h2 className="text-xl font-extrabold">
-                  Someone is calling me right now
-                </h2>
-                <p className="mt-1 text-base text-red-100">
-                  Open Panic Mode: calm steps, hang up &amp; alert family
-                </p>
-              </div>
+            <AlertOctagon className="h-5 w-5" />
+            Someone Is Calling Me Now
+          </Link>
+          <Link
+            href="/analyze"
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-6 py-3 text-base font-bold text-white transition hover:bg-slate-800"
+          >
+            <Search className="h-5 w-5 text-blue-400" />
+            Analyze Message / Screenshot
+          </Link>
+        </div>
+      </CelestialOrbHero>
+
+      {/* Dashboard Command Center */}
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-2xl font-bold text-white">
+              Protection Dashboard
+            </h2>
+            <p className="text-sm text-slate-400">
+              Instant tools for panicked users — no login, zero data stored.
+            </p>
+          </div>
+          <a
+            href="tel:1930"
+            className="inline-flex items-center gap-2 rounded-lg border border-red-500/40 bg-red-950/50 px-4 py-2 text-sm font-bold text-red-300 transition hover:bg-red-900/60"
+          >
+            <PhoneCall className="h-4 w-4" />
+            National Cyber Helpline: 1930
+          </a>
+        </div>
+
+        {/* Top Metric Strip */}
+        <div className="mb-8 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+            <div className="flex items-center justify-between text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider">
+                Detection Engine
+              </span>
+              <Activity className="h-4 w-4 text-emerald-400" />
             </div>
-            <ArrowRight className="h-6 w-6 shrink-0 transition-transform duration-150 group-hover:translate-x-1" />
+            <p className="mt-2 text-2xl font-bold text-white">Hybrid AI + Rules</p>
+            <p className="mt-1 text-xs text-slate-400">
+              Gemini Flash + instant offline rule fallback
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+            <div className="flex items-center justify-between text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider">
+                Privacy Shield
+              </span>
+              <Lock className="h-4 w-4 text-blue-400" />
+            </div>
+            <p className="mt-2 text-2xl font-bold text-white">Auto-Redaction</p>
+            <p className="mt-1 text-xs text-slate-400">
+              Masks Aadhaar, PAN, phone, UPI &amp; OTPs
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+            <div className="flex items-center justify-between text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider">
+                Offline Mode
+              </span>
+              <CheckSquare className="h-4 w-4 text-amber-400" />
+            </div>
+            <p className="mt-2 text-2xl font-bold text-white">6-Tap Check</p>
+            <p className="mt-1 text-xs text-slate-400">
+              Works without internet or typing
+            </p>
+          </div>
+        </div>
+
+        {/* Main Dashboard Modules */}
+        <div className="grid gap-5 md:grid-cols-3">
+          <Link
+            href="/panic"
+            className="group flex flex-col justify-between rounded-2xl border border-red-500/30 bg-gradient-to-b from-red-950/50 to-slate-900 p-6 transition hover:border-red-500"
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="rounded-lg bg-red-600/20 p-2.5 text-red-400">
+                  <AlertOctagon className="h-6 w-6" />
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-slate-500 transition group-hover:text-white" />
+              </div>
+              <h3 className="mt-4 text-xl font-bold text-white">Panic Mode</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                Full-screen calm steps when a scammer is pressuring you on a call. Includes 1-tap WhatsApp family alert.
+              </p>
+            </div>
+            <span className="mt-6 text-sm font-bold text-red-400">
+              Open Panic Mode →
+            </span>
           </Link>
 
           <Link
             href="/analyze"
-            className="group flex min-h-[108px] cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-[#1E40AF] bg-white p-5 text-slate-900 transition duration-150 hover:bg-blue-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF] focus-visible:ring-offset-2"
+            className="group flex flex-col justify-between rounded-2xl border border-blue-500/30 bg-gradient-to-b from-blue-950/40 to-slate-900 p-6 transition hover:border-blue-500"
           >
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#1E40AF]">
-                <Search className="h-7 w-7" />
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="rounded-lg bg-blue-600/20 p-2.5 text-blue-400">
+                  <Search className="h-6 w-6" />
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-slate-500 transition group-hover:text-white" />
               </div>
-              <div>
-                <h2 className="text-xl font-extrabold text-[#1E3A8A]">
-                  Check a message, call, or notice
-                </h2>
-                <p className="mt-1 text-base text-slate-600">
-                  Paste text, speak, or upload a screenshot for instant AI check
-                </p>
-              </div>
+              <h3 className="mt-4 text-xl font-bold text-white">
+                AI Scam Analyzer
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                Paste a message, speak, or upload a fake warrant screenshot. Highlights red flags and predicts their next move.
+              </p>
             </div>
-            <ArrowRight className="h-6 w-6 shrink-0 text-[#1E40AF] transition-transform duration-150 group-hover:translate-x-1" />
+            <span className="mt-6 text-sm font-bold text-blue-400">
+              Launch Analyzer →
+            </span>
           </Link>
 
           <Link
             href="/check"
-            className="group flex min-h-[108px] cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-[#BFDBFE] bg-white p-5 text-slate-900 transition duration-150 hover:border-blue-400 hover:bg-blue-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF] focus-visible:ring-offset-2"
+            className="group flex flex-col justify-between rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-emerald-950/30 to-slate-900 p-6 transition hover:border-emerald-500"
           >
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                <CheckSquare className="h-7 w-7" />
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="rounded-lg bg-emerald-600/20 p-2.5 text-emerald-400">
+                  <CheckSquare className="h-6 w-6" />
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-slate-500 transition group-hover:text-white" />
               </div>
-              <div>
-                <h2 className="text-xl font-extrabold text-slate-900">
-                  Quick Reality Check (no typing)
-                </h2>
-                <p className="mt-1 text-base text-slate-600">
-                  Answer 6 simple yes/no questions — works even offline
-                </p>
-              </div>
+              <h3 className="mt-4 text-xl font-bold text-white">
+                Quick Reality Check
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                6 simple Yes/No taps for elderly parents or first-time smartphone users. No typing required.
+              </p>
             </div>
-            <ArrowRight className="h-6 w-6 shrink-0 text-slate-500 transition-transform duration-150 group-hover:translate-x-1" />
+            <span className="mt-6 text-sm font-bold text-emerald-400">
+              Start 6-Tap Check →
+            </span>
           </Link>
-        </section>
+        </div>
 
-        {/* Trust & Privacy Strip */}
-        <footer className="mt-10 rounded-2xl border border-[#BFDBFE] bg-white p-4 text-sm text-slate-600">
-          <div className="flex items-start gap-3">
-            <Lock className="mt-0.5 h-5 w-5 shrink-0 text-[#1E40AF]" />
-            <p>
-              <strong className="text-slate-900">Privacy-first:</strong> We never store your messages. Aadhaar, PAN, phone, and UPI numbers are automatically hidden before AI analysis.
-            </p>
+        {/* 6-Stage Digital Arrest Radar */}
+        <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+          <h3 className="text-base font-bold text-white">
+            6-Stage Digital Arrest Script We Detect
+          </h3>
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {ALL_STAGES.map((stage) => (
+              <div
+                key={stage.id}
+                className="rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-300"
+              >
+                {stage.label}
+              </div>
+            ))}
           </div>
-        </footer>
-      </main>
+        </div>
+      </section>
     </div>
   );
 }
